@@ -3,10 +3,11 @@ import { useForm } from 'react-hook-form';
 
 export default function ContactFormRHF({ endpoint }) {
     const [status, setStatus] = useState('');
-    const { register, handleSubmit, reset, formState: { errors } } = useForm();
+    const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
+    const onInvalid = () => setStatus('Check the field errors.');
 
     const onValid = async (data) => {
-        setStatus('Sending...');
+        setStatus('');
 
         try {
             const response = await fetch(endpoint, {
@@ -15,7 +16,8 @@ export default function ContactFormRHF({ endpoint }) {
                 body: JSON.stringify(data),
             });
             if (!response.ok) throw new Error('Request failed');
-            await response.json();
+            const result = await response.json();
+            if (import.meta.env.DEV) console.log('JSON response', result.json);
             reset();
             setStatus('Message sent.');
         } catch {
@@ -24,7 +26,7 @@ export default function ContactFormRHF({ endpoint }) {
     };
 
     return (
-        <form className="contact-form" onSubmit={handleSubmit(onValid)} noValidate>
+        <form className="contact-form" onSubmit={handleSubmit(onValid, onInvalid)} noValidate>
             <div className="contact-form__item">
                 <label htmlFor="rhf-name">Name</label>
                 <input className="contact-form__input" id="rhf-name" {...register('name', { required: 'Name is required' })} />
@@ -43,8 +45,8 @@ export default function ContactFormRHF({ endpoint }) {
                 <textarea className="contact-form__textarea" id="rhf-message" {...register('message', { required: 'Message is required' })} />
                 {errors.message && <small className="contact-form__error">{errors.message.message}</small>}
             </div>
-            <button className="contact-form__button" type="submit">Send</button>
-            {status && <p className="contact-form__status">{status}</p>}
+            <button className="contact-form__button" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending...' : 'Send'}</button>
+            {status && <p className="contact-form__status" role="status">{status}</p>}
         </form>
     );
 }

@@ -1,0 +1,5 @@
+{
+    "rewrites": [
+        { "source": "/echo/post", "destination": "https://postman-echo.com/post" }
+    ]
+}

@@ -1,14 +1,16 @@
+import { NavLink } from 'react-router';
 import { useTheme } from '../context/ThemeContext.jsx';
 
-const links = [['home', 'Home'], ['about', 'About'], ['contacts', 'Contacts']];
+const links = [['/', 'Home'], ['/about', 'About'], ['/contacts', 'Contacts']];
 
-export default function Header({ activePage, onNavigate }) {
+function getNavLinkClass({ isActive, isPending }) {
+    if (isActive) return 'navigation__link navigation__link--active';
+    if (isPending) return 'navigation__link navigation__link--pending';
+    return 'navigation__link';
+}
+
+export default function Header() {
     const { theme, toggleTheme } = useTheme();
-
-    const go = (event, page) => {
-        event.preventDefault();
-        onNavigate(page);
-    };
 
     return (
         <header className="header">
@@ -16,9 +18,9 @@ export default function Header({ activePage, onNavigate }) {
             <div className="header__controls">
                 <nav className="navigation">
                     <ul className="navigation__list">
-                        {links.map(([page, label]) => (
-                            <li key={page}>
-                                <a className={`navigation__link${activePage === page ? ' navigation__link--active' : ''}`} href={`#${page}`} onClick={(event) => go(event, page)}>{label}</a>
+                        {links.map(([path, label]) => (
+                            <li key={path}>
+                                <NavLink to={path} end={path === '/'} className={getNavLinkClass}>{label}</NavLink>
                             </li>
                         ))}
                     </ul>

@@ -1,6 +1,6 @@
-# Laboratory Work No. 11
+# Laboratory Work No. 12
 
-A React application with a basic `FormData` form and a validated React Hook Form form.
+A React application with React Router 7 and two contact forms.
 
 ## Run
 
@@ -18,7 +18,10 @@ npm run preview
 
 ## Main files
 
-- `src/App.jsx` stores the current page for pseudo-navigation.
+- `src/App.jsx` defines the routes.
+- `src/layouts/RootLayout.jsx` renders the shared layout and its child route through `Outlet`.
+- `src/pages/NotFound.jsx` shows the unknown path and links to Home.
+- `src/hooks/useNavigateCountdown.js` returns to Home five seconds after a successful submission.
 - `src/context/ThemeContext.jsx` stores and switches the light/dark theme.
 - `src/hooks/useFetchEmployees.js` loads employees and exposes loading/error states.
 - `src/data/news.js` contains mock news data.
@@ -29,7 +32,22 @@ npm run preview
 - `src/sections/ContactFormBasic.jsx` sends `FormData`.
 - `src/sections/ContactFormRHF.jsx` validates fields and sends JSON with React Hook Form.
 
-## Демонстрація
+## Демонстрація лабораторної №12
+
+1. Відкрийте Home, About і Contacts через меню. Покажіть зміну URL, активне посилання та кнопки браузера «Назад» і «Вперед».
+2. Оновіть сторінку `/contacts`. Відкрийте `/missing` та покажіть 404, адресу й посилання Back to Home.
+3. Надішліть кожну форму з тестовими даними. Покажіть відлік від п’яти секунд, перехід на `/` та повідомлення «Message sent.» на головній.
+4. Повторіть перевірку в `npm run preview`. Після деплою на Vercel перевірте прямі адреси та POST `/echo/post`.
+
+Контрольні питання №12
+
+1. Режими React Router 7: Declarative, Data та Framework. Окремо є стратегії рендерингу CSR, SSR та SSG.
+2. `useSearchParams` читає та оновлює параметри рядка запиту в URL.
+3. `Link` виконує перехід. `NavLink` також визначає активний стан посилання.
+4. `useNavigate` виконує програмний перехід, наприклад після успішного надсилання форми.
+5. `Outlet` відображає дочірній маршрут усередині батьківського компонента.
+
+## Перевірка форм лабораторної №11
 
 1. Запустіть `npm run dev`, відкрийте Contacts, потім DevTools → Network та Console.
 2. У режимі FormData введіть тестові ім’я, email (`demo@example.com`) і повідомлення. Натисніть Send. Покажіть POST `/echo/post`, поля Form Data і відповідь сервера.

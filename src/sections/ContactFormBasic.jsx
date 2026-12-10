@@ -1,15 +1,15 @@
 import { useState } from 'react';
+import useNavigateCountdown from '../hooks/useNavigateCountdown.js';
 
 export default function ContactFormBasic({ endpoint }) {
     const [sending, setSending] = useState(false);
-    const [sent, setSent] = useState(false);
     const [error, setError] = useState('');
+    const { secondsLeft, startCountdown } = useNavigateCountdown();
 
     const onSubmit = async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
         setSending(true);
-        setSent(false);
         setError('');
 
         try {
@@ -21,7 +21,7 @@ export default function ContactFormBasic({ endpoint }) {
             const result = await response.json();
             if (import.meta.env.DEV) console.log('FormData response', result.form);
             form.reset();
-            setSent(true);
+            startCountdown(5, '/', { replace: true, state: { message: 'Message sent.' } });
         } catch {
             setError('Failed to send message.');
         } finally {
@@ -43,8 +43,8 @@ export default function ContactFormBasic({ endpoint }) {
                 <label htmlFor="basic-message">Message</label>
                 <textarea className="contact-form__textarea" id="basic-message" name="message" required />
             </div>
-            <button className="contact-form__button" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send'}</button>
-            {sent && <p className="contact-form__status" role="status">Message sent.</p>}
+            <button className="contact-form__button" type="submit" disabled={sending || secondsLeft !== null}>{sending ? 'Sending...' : 'Send'}</button>
+            {secondsLeft !== null && <p className="contact-form__status" role="status">Message sent. Returning home in {secondsLeft} s.</p>}
             {error && <p className="contact-form__status" role="alert">{error}</p>}
         </form>
     );

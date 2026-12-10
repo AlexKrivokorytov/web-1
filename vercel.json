@@ -1,5 +1,6 @@
 {
     "rewrites": [
-        { "source": "/echo/post", "destination": "https://postman-echo.com/post" }
+        { "source": "/echo/post", "destination": "https://postman-echo.com/post" },
+        { "source": "/(.*)", "destination": "/index.html" }
     ]
 }

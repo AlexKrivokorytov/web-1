@@ -1,12 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import EmployeeCard from '../components/EmployeeCard.jsx';
-import useFetchEmployees from '../hooks/useFetchEmployees.js';
-
-const EMPLOYEES_URL = 'https://jsonplaceholder.typicode.com/users';
+import { fetchEmployees } from '../features/employees/employeesThunks.js';
 
 export default function About() {
     const [query, setQuery] = useState('');
-    const { data: employees, loading, error } = useFetchEmployees(EMPLOYEES_URL);
+    const dispatch = useDispatch();
+    const { items: employees, status, error } = useSelector((state) => state.employees);
+    const loading = status === 'loading';
+
+    useEffect(() => {
+        if (status === 'idle') dispatch(fetchEmployees());
+    }, [dispatch, status]);
     const filteredEmployees = useMemo(() => {
         const value = query.toLowerCase();
         return employees.filter((employee) =>
@@ -25,7 +30,7 @@ export default function About() {
                 <h2>Our team</h2>
                 <input className="team__search" type="search" placeholder="Search employees" value={query} onChange={(event) => setQuery(event.target.value)} />
                 {loading && <p>Loading...</p>}
-                {error && <p>Failed to load employees.</p>}
+                {status === 'failed' && <p>Failed to load employees: {error}</p>}
                 {!loading && !error && <p>Showing {filteredEmployees.length} of {employees.length} employees</p>}
                 {!loading && !error && filteredEmployees.length === 0 && <p>No employees found.</p>}
                 <div className="team__list">

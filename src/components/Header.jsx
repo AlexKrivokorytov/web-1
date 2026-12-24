@@ -1,9 +1,11 @@
-import { useTheme } from '../context/ThemeContext.jsx';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleTheme } from '../features/theme/themeSlice.js';
 
 const links = [['home', 'Home'], ['about', 'About'], ['contacts', 'Contacts']];
 
 export default function Header({ activePage, onNavigate }) {
-    const { theme, toggleTheme } = useTheme();
+    const theme = useSelector((state) => state.theme.mode);
+    const dispatch = useDispatch();
 
     const go = (event, page) => {
         event.preventDefault();
@@ -18,12 +20,12 @@ export default function Header({ activePage, onNavigate }) {
                     <ul className="navigation__list">
                         {links.map(([page, label]) => (
                             <li key={page}>
-                                <a className={`navigation__link${activePage === page ? ' navigation__link--active' : ''}`} href={`#${page}`} onClick={(event) => go(event, page)}>{label}</a>
+                                <a className={`navigation__link${activePage === page ? ' navigation__link--active' : ''}`} href={page === 'home' ? '/' : `/${page}`} onClick={(event) => go(event, page === 'home' ? '/' : `/${page}`)}>{label}</a>
                             </li>
                         ))}
                     </ul>
                 </nav>
-                <button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'} onClick={toggleTheme}>
+                <button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'} onClick={() => dispatch(toggleTheme())}>
                     {theme === 'light' ? 'Dark' : 'Light'}
                 </button>
             </div>
